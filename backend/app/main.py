@@ -7,11 +7,12 @@ from sqlalchemy import text
 from app.database import engine, Base
 from app import models
 
+from app.routers import datasets
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
 
-    # Create database tables if they don't exist
     Base.metadata.create_all(bind=engine)
 
     yield
@@ -23,6 +24,9 @@ app = FastAPI(
     version="1.0.0",
     lifespan=lifespan
 )
+
+
+app.include_router(datasets.router)
 
 
 @app.get("/")
