@@ -66,3 +66,9 @@ def database_health():
             "database": "disconnected",
             "error": str(error)
         }
+
+
+# registering analytics router
+
+from app.routers import analytics
+app.include_router(analytics.router)

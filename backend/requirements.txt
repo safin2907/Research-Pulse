@@ -9,3 +9,5 @@ numpy
 openpyxl
 python-multipart
 pydantic-settings
+scipy
+statsmodels
